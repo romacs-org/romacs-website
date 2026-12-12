@@ -8,7 +8,6 @@
       "description": "Run agent sessions from your phone.",
       "keywords": [
         "web server",
-        "romacs-server",
         "relay",
         "phone",
         "mobile",
@@ -24,10 +23,10 @@
       "license": "GPL-3.0-or-later",
       "version": null,
       "minimumRomacsVersion": "0.2.0",
-      "revision": "d0e649a7ccea12973d22702188fb593d0d70e275",
+      "revision": "5422d214175fc76c2a2786121944825be6835b78",
       "repository": "https://github.com/romacs-org/romacs-agent-web",
-      "readme": "https://github.com/romacs-org/romacs-agent-web/blob/d0e649a7ccea12973d22702188fb593d0d70e275/README.md",
-      "archive": "https://github.com/romacs-org/romacs-agent-web/archive/d0e649a7ccea12973d22702188fb593d0d70e275.zip",
+      "readme": "https://github.com/romacs-org/romacs-agent-web/blob/5422d214175fc76c2a2786121944825be6835b78/README.md",
+      "archive": "https://github.com/romacs-org/romacs-agent-web/archive/5422d214175fc76c2a2786121944825be6835b78.zip",
       "requires": [
         "romacs-relay",
         "Python 3",
@@ -36,12 +35,12 @@
       ],
       "commands": [],
       "mcpTools": [],
-      "directory": "~/Projects/web/romacs-server",
-      "clone": "git clone https://github.com/romacs-org/romacs-agent-web.git ~/Projects/web/romacs-server &&\ngit -C ~/Projects/web/romacs-server checkout --detach d0e649a7ccea12973d22702188fb593d0d70e275",
-      "setup": "The web server unit expects this checkout path. Check that romacs-relay is in ~/.local/state/romacs/current/bin and configure allowed Tailscale logins in ~/.config/romacs/relay.json using the README. The commands below start user services and route tailnet HTTPS on port 443. Check existing routes first.",
+      "directory": "~/.local/share/romacs-agent-web",
+      "clone": "git clone https://github.com/romacs-org/romacs-agent-web.git ~/.local/share/romacs-agent-web &&\ngit -C ~/.local/share/romacs-agent-web checkout --detach 5422d214175fc76c2a2786121944825be6835b78",
+      "setup": "The user services look for the checkout at ~/.local/share/romacs-agent-web and the relay at ~/.local/bin/romacs-relay. The v0.2.0 Linux archives require a separately built relay. Follow the README to install it if missing, configure allowed Tailscale logins in ~/.config/romacs/relay.json and start the Romacs agents service. Check existing Tailscale Serve routes before using HTTPS port 443.",
       "install": [
         "systemctl --user enable --now \"$PWD/romacs-relay.service\" \"$PWD/romacs-tailnet.service\"",
-        "sudo tailscale serve --bg --https=443 unix:$XDG_RUNTIME_DIR/romacs-tailnet/http.sock"
+        "sudo tailscale serve --bg --https=443 \"unix:$XDG_RUNTIME_DIR/romacs-tailnet/http.sock\""
       ],
       "verify": [
         "Check that systemctl --user is-active romacs-relay.service romacs-tailnet.service reports active for both units.",
