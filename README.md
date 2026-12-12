@@ -1,0 +1,57 @@
+# romacs.org
+
+Run `python3 -m http.server 8742 --bind 127.0.0.1 --directory public`.
+Cloudflare Pages serves `public/` without a build step. Its `_redirects` file
+sends the installer request to the release branch. The Python preview
+server does not process redirects.
+
+The icon and social card come from
+[Romacs](https://github.com/romacs-org/romacs) at c9881773e.
+The three Latin web fonts come from
+Fontsource, with their OFL licenses alongside them.
+
+
+## Extensions
+
+Edit `public/extensions/catalog.json` to add a first-party or community project.
+Use its stable repository name as the ID and include the upstream source,
+archive, requirements, clone command, working directory, setup notes, install
+commands and launch instructions. Each install command runs from the checkout.
+Link to individual entries with `/extensions/#romacs-doom`, for example.
+
+The homepage and catalog register two read-only WebMCP tools in supporting browsers.
+`list_romacs_extensions` matches all terms in an optional `query`. Pass an exact `id` to
+`get_romacs_extension`. Other clients can GET `/extensions/catalog.json`.
+These interfaces return instructions and never install software.
+Run `node --test` from the repository root.
+
+## Startup animation
+
+The WebGL 2 shader in `public/landing.frag` adapts Romacs’s
+`landing_mark.wgsl` at 28a523cbf. The animation uses the same assembly,
+yaw, pitch and light timings as `landing.rs`. The wordmark is the original
+outline with its viewBox trimmed to the lettering.
+
+`field.png` stores the distance to the two window-icon.svg outlines in RG
+(high byte first, ±0.35 object units) and the crescent mask in B. The
+shader samples adjacent distances for edge normals. Keep the texture
+lossless. The fallback `still.webp` is the finished mark at yaw −17°,
+pitch 9° and light phase zero. It also serves reduced-motion browsers.
+
+## Agent guide and source pins
+
+Both landing pages link to `/llms.txt`. When updating the documented Romacs
+release, change `romacsVersion` in the catalog and check the guide’s tagged
+links. The installer tracks the latest stable release.
+
+Each extension has its own `minimumRomacsVersion`. The optional `version`
+value comes from its Lisp package header. A null value means upstream
+does not specify it. `owner` is the repository owner. Only name a separate
+`maintainer` when upstream identifies one.
+
+To update an extension, check its public revision, license, dependencies,
+entry commands and verification steps. Use that same full commit ID for
+`revision`, the ZIP, README and clone instructions. The pin covers the
+extension source. External downloads such as Freedoom have their own versions.
+`commands` lists public Lisp entry points and `mcpTools` lists tools the
+extension itself registers. The website’s WebMCP tools are separate.

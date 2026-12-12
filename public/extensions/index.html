@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extensions — Romacs</title>
+  <meta name="description" content="Browse Romacs extensions and get their source, requirements and installation steps.">
+  <link rel="icon" href="/romacs.svg">
+  <link rel="alternate" type="application/json" title="Romacs extensions" href="catalog.json">
+  <link rel="help" type="text/plain" title="Romacs agent guide" href="/llms.txt">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="extensions.css">
+  <script type="module" src="/landing.mjs"></script>
+  <script defer src="/copy.js"></script>
+  <script type="module" src="extensions.mjs"></script>
+</head>
+<body>
+  <main>
+    <a class="mark pending" href="/" aria-label="Romacs home">
+      <canvas aria-hidden="true"></canvas>
+    </a>
+    <h1>Extensions</h1>
+    <section aria-label="Packages">
+      <noscript>Read the <a href="catalog.json">JSON catalog</a> for installation steps.</noscript>
+    </section>
+    <footer>
+      <a href="/">← Romacs</a>
+      <a href="catalog.json" aria-controls="webmcp" aria-haspopup="dialog">WebMCP</a>
+      <a href="catalog.json">JSON ↗</a>
+    </footer>
+  </main>
+  <dialog closedby="any" id="webmcp" aria-labelledby="access-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="access-title">WebMCP</h2>
+    <p id="access" role="status">WebMCP is unavailable here. Agents can read the JSON catalog directly.</p>
+    <p><code>list_romacs_extensions</code><br>List all extensions or search with <code>query</code>.</p>
+    <p><code>get_romacs_extension</code><br>Pass an <code>id</code> like <code>romacs-jabber</code> for source and setup instructions.</p>
+    <p><a href="catalog.json">JSON catalog ↗</a> &nbsp; <a href="/llms.txt">Agent guide ↗</a></p>
+  </dialog>
+  <template>
+    <details>
+      <summary>
+        <svg aria-hidden="true" viewBox="0 0 32 32">
+          <path pathLength="1" class="terminal" d="M4 5H28V26H4Z M9 11L14 16L9 21 M17 21H23"/>
+          <path pathLength="1" class="skull" d="M11 27V23A11 11 0 1 1 21 23V27H11Z M14 24V27 M18 24V27 M10 15L13 16V18H10Z M22 15L19 16V18H22Z"/>
+          <path pathLength="1" class="chat" d="M4 6H28V22H15L8 28V22H4Z M10 12H22 M10 16H17"/>
+        </svg>
+        <strong></strong>
+        <span class="description"></span>
+      </summary>
+      <div class="info">
+        <p class="requires"></p>
+        <p><a class="source">README ↗</a> &nbsp; <a class="archive">Download ZIP ↓</a></p>
+        <h2>Clone</h2>
+        <div class="shell"><code></code><button aria-live="polite">Copy</button></div>
+        <h2>Install</h2>
+        <p class="setup"></p>
+        <div class="shell"><code></code><button aria-live="polite">Copy</button></div>
+        <p class="launch"></p>
+      </div>
+    </details>
+  </template>
+</body>
+</html>

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "romacsVersion": "0.2.0",
+  "extensions": [
+    {
+      "id": "romacs-agent-web",
+      "name": "Agent Web",
+      "description": "Run agent sessions from your phone.",
+      "keywords": [
+        "web server",
+        "romacs-server",
+        "relay",
+        "phone",
+        "mobile",
+        "browser",
+        "agent sessions"
+      ],
+      "capabilities": [
+        "Start and follow agent sessions from a phone or browser",
+        "Review tool approvals and reply over Tailscale"
+      ],
+      "owner": "romacs-org",
+      "maintainer": null,
+      "license": "GPL-3.0-or-later",
+      "version": null,
+      "minimumRomacsVersion": "0.2.0",
+      "revision": "d0e649a7ccea12973d22702188fb593d0d70e275",
+      "repository": "https://github.com/romacs-org/romacs-agent-web",
+      "readme": "https://github.com/romacs-org/romacs-agent-web/blob/d0e649a7ccea12973d22702188fb593d0d70e275/README.md",
+      "archive": "https://github.com/romacs-org/romacs-agent-web/archive/d0e649a7ccea12973d22702188fb593d0d70e275.zip",
+      "requires": [
+        "romacs-relay",
+        "Python 3",
+        "systemd",
+        "Tailscale Serve"
+      ],
+      "commands": [],
+      "mcpTools": [],
+      "directory": "~/Projects/web/romacs-server",
+      "clone": "git clone https://github.com/romacs-org/romacs-agent-web.git ~/Projects/web/romacs-server &&\ngit -C ~/Projects/web/romacs-server checkout --detach d0e649a7ccea12973d22702188fb593d0d70e275",
+      "setup": "The web server unit expects this checkout path. Check that romacs-relay is in ~/.local/state/romacs/current/bin and configure allowed Tailscale logins in ~/.config/romacs/relay.json using the README. The commands below start user services and route tailnet HTTPS on port 443. Check existing routes first.",
+      "install": [
+        "systemctl --user enable --now \"$PWD/romacs-relay.service\" \"$PWD/romacs-tailnet.service\"",
+        "sudo tailscale serve --bg --https=443 unix:$XDG_RUNTIME_DIR/romacs-tailnet/http.sock"
+      ],
+      "verify": [
+        "Check that systemctl --user is-active romacs-relay.service romacs-tailnet.service reports active for both units.",
+        "Confirm that the Romacs socket is the intended route in tailscale serve status."
+      ],
+      "launch": "Open https://HOST.TAILNET.ts.net/ with your host and tailnet names on an allowed device."
+    },
+    {
+      "id": "romacs-doom",
+      "name": "Doom",
+      "description": "Play Doom in a buffer.",
+      "keywords": [
+        "game",
+        "Freedoom",
+        "IWAD",
+        "graphics",
+        "Lisp",
+        "controls"
+      ],
+      "capabilities": [
+        "Play Doom or Freedoom in a buffer or fullscreen",
+        "Remap keyboard and mouse controls in Emacs Lisp"
+      ],
+      "owner": "romacs-org",
+      "maintainer": null,
+      "license": "GPL-2.0-or-later",
+      "version": "0.1.0",
+      "minimumRomacsVersion": "0.2.0",
+      "revision": "e85f5f05ff73db0183eea092ef0223424b22b028",
+      "repository": "https://github.com/romacs-org/romacs-doom",
+      "readme": "https://github.com/romacs-org/romacs-doom/blob/e85f5f05ff73db0183eea092ef0223424b22b028/README.md",
+      "archive": "https://github.com/romacs-org/romacs-doom/archive/e85f5f05ff73db0183eea092ef0223424b22b028.zip",
+      "requires": [
+        "surface-frames v1",
+        "C11 compiler",
+        "Make",
+        "curl and unzip for Freedoom"
+      ],
+      "commands": [
+        "romacs-doom",
+        "romacs-doom-fullscreen"
+      ],
+      "mcpTools": [],
+      "directory": "romacs-doom",
+      "clone": "git clone https://github.com/romacs-org/romacs-doom.git &&\ngit -C romacs-doom checkout --detach e85f5f05ff73db0183eea092ef0223424b22b028",
+      "setup": "Install the native executable into ~/.local/bin and keep it on PATH. The last step downloads Freedoom Phase 1. Skip it if you have your own IWAD.",
+      "install": [
+        "make",
+        "make install",
+        "make fetch-freedoom"
+      ],
+      "verify": [
+        "Check that command -v romacs-game-doom resolves to the installed executable and that an IWAD is available.",
+        "After loading romacs-doom, confirm that M-x offers romacs-doom-fullscreen."
+      ],
+      "launch": "Add the checkout’s lisp directory to load-path, evaluate (require 'romacs-doom) and run M-x romacs-doom."
+    },
+    {
+      "id": "romacs-jabber",
+      "name": "Jabber",
+      "description": "XMPP with searchable history.",
+      "keywords": [
+        "chat",
+        "messaging",
+        "XMPP",
+        "MUC",
+        "group rooms"
+      ],
+      "capabilities": [
+        "Send direct messages over XMPP",
+        "Join multi-user chat rooms",
+        "Search local history and import emacs-jabber conversations"
+      ],
+      "owner": "romacs-org",
+      "maintainer": null,
+      "license": "GPL-3.0-or-later",
+      "version": "0.2.0",
+      "minimumRomacsVersion": "0.2.0",
+      "revision": "ed1e88d8e018635817253d140fe1ab7805f08c16",
+      "repository": "https://github.com/romacs-org/romacs-jabber",
+      "readme": "https://github.com/romacs-org/romacs-jabber/blob/ed1e88d8e018635817253d140fe1ab7805f08c16/README.md",
+      "archive": "https://github.com/romacs-org/romacs-jabber/archive/ed1e88d8e018635817253d140fe1ab7805f08c16.zip",
+      "requires": [
+        "keymap-popup 0.2+",
+        "XMPP account",
+        "Nix or Elixir 1.18+ with Erlang/OTP 28+ and Make"
+      ],
+      "commands": [
+        "romacs-jabber",
+        "romacs-jabber-connect",
+        "romacs-jabber-disconnect",
+        "romacs-jabber-chat-with",
+        "romacs-jabber-join-muc",
+        "romacs-jabber-set-presence",
+        "romacs-jabber-import-history",
+        "romacs-jabber-next-unread",
+        "romacs-jabber-prev-unread",
+        "romacs-jabber-activity-switch-to",
+        "romacs-jabber-global-menu",
+        "romacs-jabber-mode-line-mode"
+      ],
+      "mcpTools": [],
+      "directory": "romacs-jabber",
+      "clone": "git clone https://github.com/romacs-org/romacs-jabber.git &&\ngit -C romacs-jabber checkout --detach ed1e88d8e018635817253d140fe1ab7805f08c16",
+      "setup": "Build the BEAM service with Nix. If the Elixir toolchain is installed, run make build directly instead.",
+      "install": [
+        "nix develop --command make build"
+      ],
+      "verify": [
+        "Check that bin/romacs-jabber-daemon and daemon/_build/prod/rel/romacs_jabber/bin/romacs_jabber are executable in the checkout.",
+        "After loading romacs-jabber, confirm that M-x offers romacs-jabber-chat-with."
+      ],
+      "launch": "Add the checkout’s lisp directory to load-path. Configure romacs-jabber-accounts using the README’s use-package example and run M-x romacs-jabber."
+    }
+  ]
+}

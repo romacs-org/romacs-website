@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Romacs — A Lisp machine in Rust</title>
+  <meta name="description" content="A Lisp machine you and your agents can reprogram while it runs. Built in Rust for Linux.">
+  <meta property="og:image" content="https://romacs.org/preview.png">
+  <link rel="icon" href="romacs.svg">
+  <link rel="alternate" type="application/json" title="Romacs extensions" href="/extensions/catalog.json">
+  <link rel="help" type="text/plain" title="Romacs agent guide" href="/llms.txt">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="landing.mjs"></script>
+  <script type="module" src="extensions/catalog.mjs"></script>
+  <script defer src="copy.js"></script>
+</head>
+<body>
+  <main class="home">
+    <h1 class="mark pending">
+      <canvas aria-hidden="true"></canvas>
+      <img src="wordmark.svg" alt="Romacs">
+    </h1>
+    <p class="subtitle">Back to the Future</p>
+    <a class="install" aria-controls="install" href="https://github.com/romacs-org/romacs#install" aria-haspopup="dialog">Install</a>
+    <a class="extensions" href="/extensions/">Extensions</a>
+  </main>
+  <dialog closedby="any" id="install" aria-labelledby="title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="title">Install Romacs</h2>
+    <p>Linux · x86_64 or aarch64 · glibc 2.39+<br>Wayland or X11 with Vulkan.</p>
+    <div class="shell">
+      <code>curl -fsSL https://thanosapollo.org/<wbr>romacs/install.sh | bash</code>
+      <button id="copy" aria-live="polite">Copy</button>
+    </div>
+    <p class="links"><a href="https://github.com/romacs-org/romacs/blob/master/tools/install.sh">Read the script ↗</a> <a href="https://github.com/romacs-org/romacs#build-and-run">Build from source ↗</a></p>
+    <details>
+      <summary>Start an agent</summary>
+      <p>Sign in to <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a>. In Romacs, press Alt and X together, enter <code>romacs-agent-start</code> and choose a project folder. If asked, select your agent.</p>
+    </details>
+  </dialog>
+</body>
+</html>

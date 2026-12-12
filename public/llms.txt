@@ -1,0 +1,35 @@
+# Romacs
+
+> Romacs 0.2.0 is a Lisp machine written in Rust for Linux. People and agents can inspect and change the running environment through Emacs Lisp. The editor, browser, terminal and agent sessions are applications of the machine.
+
+## Start here
+
+- [Install Romacs](https://github.com/romacs-org/romacs/tree/v0.2.0#install) lists supported systems and installer options. Check the host architecture, glibc, display session and Vulkan support first.
+- [Installer source](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/tools/install.sh) downloads the latest stable build. For an exact version, use the matching release assets.
+- [Release 0.2.0](https://github.com/romacs-org/romacs/releases/tag/v0.2.0) provides binaries and checksums.
+- [Agent sessions](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/doc/agents.org) covers harnesses and account selection.
+
+## Find extensions
+
+- [Extension catalog](https://romacs.org/extensions/catalog.json) is the canonical JSON feed. Fetch it directly with HTTP GET. No browser, JavaScript or authentication is required.
+- [Extensions](https://romacs.org/extensions/) offers the same records for people. Append a fragment such as `#romacs-jabber` to open an entry.
+
+WebMCP browsers expose two read-only tools on the homepage and catalog page.
+Call `list_romacs_extensions` with `{}` for all summaries or `{"query":"xmpp"}` to search.
+Pass the returned ID to `get_romacs_extension`, for example `{"id":"romacs-jabber"}`.
+These tools belong to the website. They do not execute installation commands.
+
+For direct JSON access, `romacsVersion` identifies the documented release. Read `schemaVersion` and iterate `extensions`. Match the user's goal against `capabilities`, `keywords` and `commands`. Select by exact `id`.
+Use `revision` to identify the source. Compare `minimumRomacsVersion` with the installed Romacs version. `version` refers to the extension itself and is null when unspecified. Check `requires` and `setup` before proposing changes.
+For an approved installation, use `clone` in a fresh location or extract `archive` into `directory`. Run applicable `install` steps from that directory. Check `verify` and `launch` separately. Report any prerequisites or checks you could not confirm.
+
+## Work inside Romacs
+
+When connected to a running Romacs MCP server, start with `romacs_identity` and `romacs_help` to discover the instance and available tools. Use `romacs_observe` for current frame state. If available, `romacs_dev_guide` looks up functions in that running image.
+
+- [Architecture](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/ARCHITECTURE.md) maps the Rust host and Lisp runtime.
+- [Agent Lisp API](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/lisp/agents/romacs-agent-api.el) defines public functions for agent sessions.
+- [Live Lisp discovery](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/lisp/agents/romacs-dev-guide.el) explains how to query the machine for functions and documentation.
+- [MCP bridge](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/lisp/agents/romacs-mcp.el) defines tool registration and dispatch.
+- [Agent protocol](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/doc/agent-protocol.org) describes the interface used by agent clients.
+- [External surfaces](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/doc/external-surfaces.org) describes how an external process can draw into a Romacs buffer.
