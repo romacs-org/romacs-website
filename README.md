@@ -11,6 +11,14 @@ The three Latin web fonts come from
 Fontsource, with their OFL licenses alongside them.
 
 
+## Deployment
+
+Every push to `main` runs `node --test` in GitHub Actions. If the tests pass,
+Wrangler uploads `public/` to the existing `romacs` Cloudflare Pages project.
+The `production` environment allows only the `main` branch. It holds the
+`CLOUDFLARE_ACCOUNT_ID` variable and the `CLOUDFLARE_API_TOKEN` secret.
+The token needs Pages Write on the Cloudflare account.
+
 ## Extensions
 
 Edit `public/extensions/catalog.json` to add a first-party or community project.
