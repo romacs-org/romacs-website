@@ -144,6 +144,43 @@ vec4 over(vec4 top, vec4 under) {
     return top + under * (1.0 - top.a);
 }
 
+// A twist of fine fibres. Project the bundle into one sine grating so
+// strand count costs no extra samples. Fade the grating near crossings.
+float fibres(float y, float width, float pulse, float pixel) {
+    float v = y / width;
+    float edge = abs(y) - width;
+    float strands = 0.5 + 0.5 * cos(v * 31.41593);
+    float woven = strands * strands * smoothstep(7.0, 29.0, width / pixel);
+    float veil = (1.0 - smoothstep(0.5, 1.0, abs(v))) * (0.09 + 0.3 * woven);
+    float thread = 1.0 / (1.0 + pow(abs(edge) / (pixel * 1.25), 2.0));
+    float shine = 0.26 * exp(-abs(edge) * 41.0) + 0.12 * exp(-abs(edge) * 9.0);
+    return (veil + thread * 0.65 + shine) * (0.55 + pulse);
+}
+
+// The two wings draw out of the mark in opposite directions. The crest
+// carries a glint across the weave once per cycle of the existing light.
+vec4 ribbons(vec2 p, float pixel, float phase, vec2 extent, vec3 ink) {
+    float x = abs(p.x);
+    float mask = smoothstep(0.32, 1.04, x) *
+        (1.0 - smoothstep(extent.x * 0.68, extent.x, x)) *
+        (1.0 - smoothstep(0.88, 1.23, abs(p.y)));
+    if (mask <= 0.0) { return vec4(0.0); }
+    float time = phase * 6.2831853;
+    float a = p.x * 2.32 - 0.55 * sin(time);
+    float b = p.x * 1.8 + 0.7 * cos(time);
+    float pulse = pow(0.5 + 0.5 * cos(2.4 * x - time), 7.0);
+    float y = p.y - 0.36 * sin(a) - 0.12 * sin(b + time);
+    float z = p.y + 0.33 * sin(b) + 0.18 * cos(a - time);
+    float front = fibres(y, length(vec2(0.028, 0.28 * sin(a + 0.4))), pulse, pixel);
+    float back = fibres(z, length(vec2(0.023, 0.23 * cos(b))), 0.55 * (1.0 - pulse), pixel);
+    vec3 hot = mix(ink, vec3(1.0), 0.55 * pulse);
+    vec3 cool = mix(ink, BLUE, 0.78);
+    float intensity = front + back * 0.73;
+    vec3 colour = (front * hot + back * 0.73 * cool) / max(intensity, 1e-4);
+    float alpha = mask * min(1.0, intensity);
+    return vec4(colour * alpha, alpha);
+}
+
 vec4 mainImage(vec2 fragCoord) {
     float scale = max(resolution.z, 1e-3);
     vec2 size = resolution.xy / scale;
@@ -173,6 +210,10 @@ vec4 mainImage(vec2 fragCoord) {
     float glow = (exp(-reach / 0.045) * 0.32 + exp(-reach / 0.11) * 0.14)
         * (1.0 - smoothstep(0.12, 0.27, reach)) * breath * smoothstep(0.45, 1.0, assembled);
     vec4 layer = vec4(tone(mix(EMBER, BLUE * 0.7, near.m)) * glow, glow);
+
+    vec3 ink = pow(vec3(112., 203., 255.) / 255., vec3(2.2));
+    vec4 streams = ribbons(s, pixel, phase, size / (2.0 * k), ink);
+    layer = over(layer, streams * smoothstep(0.08, 0.75, assembled));
 
     // Braille dots falling into the mark, column by column.
     float dots_on = 1.0 - smoothstep(0.80, 0.95, assembled);

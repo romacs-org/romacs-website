@@ -28,8 +28,9 @@ Run `node --test` from the repository root.
 ## Startup animation
 
 The WebGL 2 shader in `public/landing.frag` adapts Romacs’s
-`landing_mark.wgsl` at 28a523cbf. The animation uses the same assembly,
-yaw, pitch and light timings as `landing.rs`. The wordmark is the original
+`landing_mark.wgsl` at 41fb2f7b88. The animation uses the same assembly,
+yaw, pitch and light timings as `landing.rs` on the homepage. The catalog
+assembles in half the time. Both use the site blue for the light ribbons. The wordmark is the original
 outline with its viewBox trimmed to the lettering.
 
 `field.png` stores the distance to the two window-icon.svg outlines in RG

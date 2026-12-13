@@ -37,7 +37,7 @@ function renderer(gl, source, field) {
 
   function resize() {
     const {width, height} = canvas.getBoundingClientRect()
-    const scale = Math.min(960 / width, Math.max(1.5, devicePixelRatio))
+    const scale = Math.min(900 / height, Math.max(1.5, devicePixelRatio))
     canvas.width = Math.round(width * scale)
     canvas.height = Math.round(height * scale)
     gl.viewport(0, 0, canvas.width, canvas.height)
