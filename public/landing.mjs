@@ -56,24 +56,14 @@ function swing(t) {
   return x < .5 ? 4*x**3 : 1 - 4*(1-x)**3
 }
 
-// Invert the horizontal component of Romacs's assembly cubic-bezier(.25,0,.4,1).
-function assemble(t) {
-  if (t >= 1) return 1
-  let x = t
-  for (let i = 0; i < 5; i++) {
-    x -= (x * (.75 - .3*x + .55*x*x) - t) / (.75 - .6*x + 1.65*x*x)
-  }
-  return x*x*(3 - 2*x)
-}
-
 function animate(gl, draw) {
-  const assemblyTime = canvas.closest('.home') ? 3 : 1.5
+  const assemblyTime = canvas.closest('.home') ? 2.8 : 1.4
   let start, frame, last = -Infinity
   function tick(now) {
     start ??= now
     const t = (now - start) / 1000
     if (t - last >= 1/60 - .001) {
-      draw(17 - 34*swing(t/9), -5 + 14*swing(t/13), t%7/7, assemble(t/assemblyTime))
+      draw(12 - 19*swing(t/9), -6 + 10*swing(t/13), t%7/7, Math.min(t/assemblyTime, 1))
       last = t
     }
     frame = requestAnimationFrame(tick)

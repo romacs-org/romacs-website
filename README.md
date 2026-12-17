@@ -36,16 +36,17 @@ Run `node --test` from the repository root.
 ## Startup animation
 
 The WebGL 2 shader in `public/landing.frag` adapts Romacs’s
-`landing_mark.wgsl` at 41fb2f7b88. The animation uses the same assembly,
-yaw, pitch and light timings as `landing.rs` on the homepage. The catalog
-assembles in half the time. Both use the site blue for the light ribbons. The wordmark is the original
-outline with its viewBox trimmed to the lettering.
+`landing_mark.wgsl` from v0.3.0. The homepage follows the editor’s
+2.8-second spiral entrance, sapphire wave and progressive gold edging.
+The catalog assembles in 1.4 seconds. Both use the editor’s yaw, pitch
+and light timings and the site blue for the light ribbons. The wordmark
+is the original outline with its viewBox trimmed to the lettering.
 
 `field.png` stores the distance to the two window-icon.svg outlines in RG
 (high byte first, ±0.35 object units) and the crescent mask in B. The
 shader samples adjacent distances for edge normals. Keep the texture
-lossless. The fallback `still.webp` is the finished mark at yaw −17°,
-pitch 9° and light phase zero. It also serves reduced-motion browsers.
+lossless. The fallback `still.webp` is the finished mark at yaw −7°,
+pitch 4° and light phase zero. It also serves reduced-motion browsers.
 
 ## Agent guide and source pins
 
