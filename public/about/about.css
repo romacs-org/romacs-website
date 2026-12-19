@@ -8,11 +8,6 @@ section{display:grid;grid-template-columns:37fr 55fr;align-items:center;gap:8%;p
 .label,.diagram{font:14px/1.5 Mono,monospace}
 .label{color:var(--blue)}
 h2{font-size:clamp(32px,3.8vw,52px);line-height:1.06;margin-top:14px;text-wrap:balance}
-.initial{
-  display:inline-block;width:.92em;line-height:.9;vertical-align:-.01em;
-  color:transparent;background:url(/still.webp) center/275% auto no-repeat;
-}
-@media(forced-colors:active){.initial{color:inherit;background:none}}
 .guide{display:inline-block;margin-top:20px;color:var(--blue)}
 .guide:hover{text-decoration:underline}
 figure{margin:0}
@@ -82,7 +77,6 @@ footer{text-align:center}
     display:inline;stroke:var(--signal);stroke-linecap:round;animation:dispatch .85s ease-in-out both
   }
   :is([data-flow=in],[data-flow=results]) use{animation-direction:reverse}
-  .initial{animation:tilt 1.4s ease-in-out 1.4s}
   .diagram .trail{stroke-width:6;stroke-dasharray:20 120;filter:blur(4px)}
   .diagram .spark{stroke-width:4;stroke-dasharray:5 135;filter:drop-shadow(0 0 5px var(--signal))}
   [data-flow=out] .worker::before{animation:work 1.6s .6s}
@@ -99,10 +93,6 @@ footer{text-align:center}
   .diagram:not(.playing) :is(.approval,small){visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){.workflow{padding-bottom:0}.workflow button{display:none}}
-@keyframes tilt{
-  40%{transform:perspective(3em) rotateY(-32deg);filter:brightness(1.6)}
-  75%{transform:perspective(3em) rotateY(12deg)}
-}
 @keyframes dispatch{
   0%{stroke-dashoffset:25;opacity:0}
   15%,85%{opacity:1}
