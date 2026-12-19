@@ -8,7 +8,7 @@ body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:bl
 a,button,summary{color:inherit;text-decoration:none;cursor:pointer}
 a:hover,button:hover,summary:hover{color:var(--blue)}
 h1,h2,p{margin:0}
-.install:hover{background:#d6efff;color:#07080d}
+.button:hover{background:#d6efff;color:#07080d}
 dialog{background:#101116;color:inherit;width:min(680px,92vw);border:1px solid #34363c;border-radius:20px;padding:clamp(20px,4vw,36px)}
 dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
 h2{font:700 34px Space,sans-serif;letter-spacing:-.06em}
@@ -60,13 +60,19 @@ nav a:focus-visible{color:var(--blue)}
 .mark.running canvas{visibility:visible}
 .running img{animation:rise 2.4s cubic-bezier(.75,0,.25,1)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-.subtitle{margin-top:clamp(12px,2svh,20px);color:#aaaeb8;font:clamp(14px,2svh,18px)/1.5 Mono,monospace;letter-spacing:.045em}
+.subtitle{max-width:min(90vw,46ch);text-align:center;text-wrap:balance;margin-top:clamp(12px,2svh,20px);color:#aaaeb8;font:clamp(14px,2svh,18px)/1.5 Mono,monospace;letter-spacing:.045em}
 @media(prefers-reduced-motion:no-preference){
   .running + .subtitle{animation:fade-in .8s ease-out 3s backwards}
 }
 @keyframes fade-in{from{opacity:0}}
-.install{
-  margin-top:clamp(22px,4.5svh,54px);padding:11px 40px;
+.actions{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+  margin-top:clamp(22px,4.5svh,54px);
+}
+.button{
+  display:inline-block;padding:11px clamp(18px,4vw,32px);
   color:#090909;background:#f4f4f4;border-radius:32px;font-weight:600;
 }
+.button.secondary{color:inherit;background:transparent;border:1px solid #555860;padding-block:10px}
+.button.secondary:hover{color:var(--blue);border-color:currentColor}
 @media(prefers-reduced-motion:reduce){.running img{animation:none}}

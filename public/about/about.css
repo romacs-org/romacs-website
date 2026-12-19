@@ -49,7 +49,7 @@ figcaption{margin-top:10px;font-size:15px;color:#aaaeb8}
 .approval svg{width:20px;fill:currentColor;transform-origin:20% 85%}
 .review::before{content:"";display:block;width:1px;height:34px;background:#559bca;margin:8px auto}
 footer{text-align:center}
-.install{display:inline-block;margin:0}
+
 @media(max-width:780px){
   .intro{padding:16px 0 40px;text-align:center}
   .intro .mark{--mark:min(26.8vw,116px);position:static;transform:none;margin:0 auto 12px}
