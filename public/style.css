@@ -53,6 +53,7 @@ nav a:focus-visible{color:var(--blue)}
 .home img{width:calc(.877 * var(--mark));margin-top:calc(-.05 * var(--mark))}
 @media(scripting:enabled) and (prefers-reduced-motion:no-preference){
   .mark.pending,.mark.pending + .subtitle{animation:wait-for-shader .8s step-end}
+  .mark.pending ~ .actions{animation:wait-for-shader 5s step-end}
 }
 @keyframes wait-for-shader{from{visibility:hidden}}
 .mark.running{background:none}
@@ -61,9 +62,15 @@ nav a:focus-visible{color:var(--blue)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .subtitle{max-width:min(90vw,46ch);text-align:center;text-wrap:balance;margin-top:clamp(12px,2svh,20px);color:#aaaeb8;font:clamp(14px,2svh,18px)/1.5 Mono,monospace;letter-spacing:.045em}
 @media(prefers-reduced-motion:no-preference){
-  .running + .subtitle{animation:fade-in .8s ease-out 3s backwards}
+  .running:not(.ready) ~ :is(.subtitle,.actions){visibility:hidden}
+  .running.ready + .subtitle{animation:fade-in .8s ease-out .2s backwards}
+  .running.ready ~ .actions{animation:reveal-actions .5s ease-out 1.2s backwards}
 }
 @keyframes fade-in{from{opacity:0}}
+@keyframes reveal-actions{
+  from{visibility:hidden;opacity:0;transform:translateY(8px)}
+  to{visibility:visible;opacity:1;transform:translateY(0)}
+}
 .actions{
   display:flex;flex-wrap:wrap;justify-content:center;gap:14px;
   margin-top:clamp(24px,4svh,44px);

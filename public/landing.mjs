@@ -4,6 +4,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
 let finishIntro
 export const logoReady = new Promise(resolve => { finishIntro = resolve })
+logoReady.then(() => title.classList.add('ready'))
 
 function program(gl, fragment) {
   const pipeline = gl.createProgram()
