@@ -69,29 +69,50 @@ nav a:focus-visible{color:var(--blue)}
   margin-top:clamp(24px,4svh,44px);
 }
 .button{
-  display:inline-flex;align-items:center;justify-content:center;gap:20px;
-  padding:0 clamp(20px,3vw,32px);min-height:54px;border-radius:14px 4px;
-  font:700 16px Space,sans-serif;letter-spacing:.025em;
-  color:#251400;border:1px solid #ffe4a1;
-  background:linear-gradient(112deg,#ce8733,#ffe4a1 34%,#f2bd61 68%,#ffdd8e);
-  box-shadow:inset 0 1px #fff9, inset 0 -2px #9f571c,0 4px 26px #e1922426;
+  --edge-color:#ffe8a6;--beam:#fff9de;
+  --cut:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  padding:0 clamp(20px,3vw,30px);min-height:54px;
+  font:700 16px Mono,monospace;text-transform:uppercase;letter-spacing:.08em;
+  position:relative;isolation:isolate;clip-path:var(--cut);
+  background:var(--edge-color);color:#1b1002;
 }
-.button svg{fill:none;stroke:currentColor;stroke-width:1.8}
-.button.secondary{
-  gap:10px;color:#d3eaff;border-color:#345578;
-  background:linear-gradient(#102339,#060e19);box-shadow:inset 0 1px #ffffff12;
+.button::before,.button::after{
+  content:"";position:absolute;inset:1px;z-index:-1;clip-path:var(--cut);
 }
-.secondary svg{color:var(--blue)}
-.button:hover{filter:brightness(1.15)}
-.secondary:hover{border-color:var(--blue)}
+.button::before{
+  background:repeating-linear-gradient(#48210010 0 1px,transparent 1px 3px),
+    linear-gradient(110deg,#fba835,#ffdf88 38%,#ffb439);
+  box-shadow:inset 0 -3px #8e440050;
+}
+.button svg{fill:none;stroke:currentColor;stroke-width:2.4}
+.button.secondary{--edge-color:#448ccd;--beam:#56cfff;color:#ace4ff;gap:10px}
+.secondary::before{
+  background:repeating-linear-gradient(#51bcff0e 0 1px,transparent 1px 3px),
+    linear-gradient(110deg,#102c48,#04101c);
+  box-shadow:inset 0 -3px #0062a14d;
+}
+.secondary svg{stroke-width:1.75;color:var(--blue)}
+.button:is(:hover,:focus-visible){filter:brightness(1.16);background:white}
+.button:focus-visible::before{inset:3px}
 @media(prefers-reduced-motion:no-preference){
-  .button,.button svg{transition:transform .2s,filter .2s,border-color .2s}
-  .button:hover{transform:translateY(-2px)}
-  .button:first-child:hover svg{transform:translateX(5px)}
+  .button::after{
+    background:linear-gradient(105deg,transparent 30%,var(--beam) 49%,white 50%,transparent 51%);
+    transform:translateX(-80%);opacity:.7;animation:scan 7s 3s linear infinite;
+  }
+  .secondary::after{animation-delay:4.08s;opacity:.38}
+  @keyframes scan{24%,100%{transform:translateX(80%)}}
+  .cursor{animation:blink 1.2s steps(2,jump-none) infinite}
+  @keyframes blink{to{opacity:0}}
+  .button,.button svg{transition:transform .2s,filter .2s}
+  .button:is(:hover,:focus-visible){transform:translateY(-2px)}
+  .button:is(:hover,:focus-visible) .cursor{animation:none}
+  .secondary:is(:hover,:focus-visible) svg{transform:translateY(3px)}
+  .button:active{transform:translateY(1px)}
 }
-@media(max-width:420px){
+@media(max-width:440px){
   .actions{gap:10px}
-  .button{padding:0 14px;min-height:48px;gap:10px;font-size:15px}
+  .button{padding:0 14px;min-height:48px;gap:8px;font-size:14px;letter-spacing:.04em}
   .button svg{max-width:22px}
 }
 @media(prefers-reduced-motion:reduce){.running img{animation:none}}
