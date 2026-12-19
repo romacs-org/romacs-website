@@ -2,6 +2,9 @@ const canvas = document.querySelector('.mark canvas')
 const title = canvas.parentElement
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
+let finishIntro
+export const logoReady = new Promise(resolve => { finishIntro = resolve })
+
 function program(gl, fragment) {
   const pipeline = gl.createProgram()
   function attach(type, source) {
@@ -58,12 +61,13 @@ function swing(t) {
 
 function animate(gl, draw) {
   const assemblyTime = canvas.closest('.home') ? 2.8 : 1.4
-  let start, frame, last = -Infinity
+  let start, frame, last = -Infinity, visible = true
   function tick(now) {
     start ??= now
     const t = (now - start) / 1000
     if (t - last >= 1/60 - .001) {
       draw(12 - 19*swing(t/9), -6 + 10*swing(t/13), t%7/7, Math.min(t/assemblyTime, 1))
+      if (last < assemblyTime && t >= assemblyTime) finishIntro()
       last = t
     }
     frame = requestAnimationFrame(tick)
@@ -72,8 +76,13 @@ function animate(gl, draw) {
     cancelAnimationFrame(frame)
     const running = !reduced.matches && !gl.isContextLost()
     title.classList.toggle('running', running)
-    if (!document.hidden && running) frame = requestAnimationFrame(tick)
+    if (!running || !visible) finishIntro()
+    if (visible && !document.hidden && running) frame = requestAnimationFrame(tick)
   }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    update()
+  }).observe(canvas)
   document.addEventListener('visibilitychange', update)
   reduced.addEventListener('change', update)
   canvas.addEventListener('webglcontextlost', update)
@@ -82,7 +91,7 @@ function animate(gl, draw) {
 
 async function start() {
   const gl = canvas.getContext('webgl2', {alpha:false, antialias:false})
-  if (!gl) return
+  if (!gl) return finishIntro()
   const field = new Image()
   field.src = new URL('field.png', import.meta.url)
   const [response] = await Promise.all([fetch(new URL('landing.frag', import.meta.url)), field.decode()])
@@ -91,6 +100,10 @@ async function start() {
 }
 
 if (!reduced.matches) {
-  start().catch(error => console.warn('Static landing', error))
-    .finally(() => title.classList.remove('pending'))
+  start().catch(error => {
+    console.warn('Static landing', error)
+    finishIntro()
+  }).finally(() => title.classList.remove('pending'))
+} else {
+  finishIntro()
 }
