@@ -15,7 +15,7 @@ function render(item) {
   const [clone, install] = row.querySelectorAll('code')
   clone.textContent = item.clone
   install.textContent = ['cd ' + item.directory, ...item.install].join(' &&\n')
-  section.append(row)
+  return row
 }
 
 function openLinkedRow() {
@@ -27,7 +27,7 @@ function openLinkedRow() {
 }
 
 loadCatalog().then(extensions => {
-  extensions.forEach(render)
+  section.replaceChildren(...extensions.map(render))
   openLinkedRow()
   window.addEventListener('hashchange', openLinkedRow)
-}).catch(() => { section.textContent = 'Unable to load the catalog. Reload to try again.' })
+}).catch(error => console.warn("Using static extension list", error))

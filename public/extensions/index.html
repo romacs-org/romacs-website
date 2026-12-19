@@ -3,16 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Extensions — Romacs</title>
-  <meta name="description" content="Browse Romacs extensions and get their source, requirements and installation steps.">
+  <title>Romacs extensions — Agent Web, Doom and Jabber</title>
+  <meta name="description" content="Run agent sessions from your phone, play Doom in a buffer or use XMPP in Romacs. Find extension source code, requirements and installation steps.">
+  <link rel="canonical" href="https://romacs.org/extensions/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Romacs">
+  <meta property="og:url" content="https://romacs.org/extensions/">
+  <meta property="og:title" content="Romacs extensions — Agent Web, Doom and Jabber">
+  <meta property="og:description" content="Run agent sessions from your phone, play Doom in a buffer or use XMPP in Romacs. Find extension source code, requirements and installation steps.">
+  <meta property="og:image" content="https://romacs.org/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="help" type="text/plain" title="Romacs agent guide" href="/llms.txt">
   <link rel="icon" href="/romacs.svg">
   <link rel="alternate" type="application/json" title="Romacs extensions" href="catalog.json">
-  <link rel="help" type="text/plain" title="Romacs agent guide" href="/llms.txt">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="extensions.css">
   <script type="module" src="/landing.mjs"></script>
   <script defer src="/copy.js"></script>
-  <script type="module" src="extensions.mjs"></script>
+  <script type="module" src="extensions.mjs?v=2"></script>
 </head>
 <body>
   <header>
@@ -30,7 +38,12 @@
     </a>
     <h1>Extensions</h1>
     <section aria-label="Packages">
-      <noscript>Read the <a href="catalog.json">JSON catalog</a> for installation steps.</noscript>
+      <div class="info">
+        <p><a href="https://github.com/romacs-org/romacs-agent-web">Agent Web ↗</a> Run agent sessions from your phone.</p>
+        <p><a href="https://github.com/romacs-org/romacs-doom">Doom ↗</a> Play Doom in a buffer.</p>
+        <p><a href="https://github.com/romacs-org/romacs-jabber">Jabber ↗</a> XMPP with searchable history.</p>
+        <p>Read the <a href="catalog.json">JSON catalog</a> for installation steps.</p>
+      </div>
     </section>
     <footer>
       <a href="catalog.json" aria-controls="webmcp" aria-haspopup="dialog">WebMCP</a>

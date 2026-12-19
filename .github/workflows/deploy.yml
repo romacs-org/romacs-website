@@ -21,7 +21,9 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
-      - run: node --test
+      - run: CHECK_RELEASE=1 node --test
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Deploy to Cloudflare Pages
         run: npx --yes wrangler@4.173.1 pages deploy public --project-name=romacs --branch=main
         env:

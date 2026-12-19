@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "romacsVersion": "0.2.0",
+  "romacsVersion": "0.3.0",
   "extensions": [
     {
       "id": "romacs-agent-web",

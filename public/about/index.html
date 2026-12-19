@@ -3,8 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About — Romacs</title>
-  <meta name="description" content="Romacs is an agent-native workspace. You and your agents use the same applications and can change how they work while they’re running.">
+  <title>How Romacs works — Agents, applications and Emacs Lisp</title>
+  <meta name="description" content="Use Codex, Claude Code or agy in Romacs to study, read email, browse the web and develop software. Change the running system with Emacs Lisp.">
+  <link rel="canonical" href="https://romacs.org/about/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Romacs">
+  <meta property="og:url" content="https://romacs.org/about/">
+  <meta property="og:title" content="How Romacs works — Agents, applications and Emacs Lisp">
+  <meta property="og:description" content="Use Codex, Claude Code or agy in Romacs to study, read email, browse the web and develop software. Change the running system with Emacs Lisp.">
+  <meta property="og:image" content="https://romacs.org/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="help" type="text/plain" title="Romacs agent guide" href="/llms.txt">
   <link rel="icon" href="/romacs.svg">
   <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="about.css">
@@ -24,14 +33,14 @@
     <header class="intro">
       <div class="mark pending" aria-hidden="true"><canvas></canvas></div>
       <h1>About Romacs</h1>
-      <p>An agent-native workspace built on an Emacs Lisp machine written in Rust.</p>
+      <p>Romacs is an agent-native computing environment built on an Emacs Lisp machine written in Rust for Linux.</p>
     </header>
 
     <section id="agents" class="agents">
       <div>
         <span class="label">01 / Orchestration</span>
-        <h2>An abstraction above agent harnesses</h2>
-        <p>Romacs lets agents delegate work, exchange messages and wake each other up across harnesses.</p>
+        <h2>Choose your agent harness</h2>
+        <p>Choose Codex, Claude Code or <code>agy</code>. Romacs provides the tools through the Model Context Protocol (MCP). Agents can delegate work across harnesses and follow up in the same conversation.</p>
         <p>Codex asks three Antigravity agents to investigate a slowdown. Romacs collects their findings and wakes Codex once. When Claude Code spots a bug in the patch, Romacs routes the revision back to the same reviewer.</p>
         <a class="guide" href="https://github.com/romacs-org/romacs/blob/master/doc/agents.org">Explore the agent board ↗</a>
       </div>
@@ -84,7 +93,8 @@
       <div>
         <span class="label">02 / Workspace</span>
         <h2>Work in the same buffer</h2>
-        <p>Your agents can inspect unsaved edits, browse the web and run commands. Open a photograph in your notes and ask an agent to quiz you on it.</p>
+        <p>Open a retinal photograph in your notes. Ask an agent to quiz you on the anatomy and turn what you missed into flashcards for spaced repetition with Gnosis.</p>
+        <p>You can also ask an agent to read an email thread and draft a reply, inspect a figure in a PDF, browse the web or review unsaved code and run tests.</p>
       </div>
       <figure>
         <a href="/screenshots/romacs-ophthalmology.webp"><img src="/screenshots/romacs-ophthalmology.webp" width="2520" height="1381" alt="A retinal photograph in Org beside an agent asking which eye it shows."></a>

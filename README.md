@@ -13,7 +13,7 @@ Fontsource, with their OFL licenses alongside them.
 
 ## Deployment
 
-Every push to `main` runs `node --test` in GitHub Actions. If the tests pass,
+Every push to `main` runs `CHECK_RELEASE=1 node --test` in GitHub Actions. If the tests pass,
 Wrangler uploads `public/` to the existing `romacs` Cloudflare Pages project.
 The `production` environment allows only the `main` branch. It holds the
 `CLOUDFLARE_ACCOUNT_ID` variable and the `CLOUDFLARE_API_TOKEN` secret.
@@ -50,9 +50,15 @@ pitch 4° and light phase zero. It also serves reduced-motion browsers.
 
 ## Agent guide and source pins
 
-Both landing pages link to `/llms.txt`. When updating the documented Romacs
-release, change `romacsVersion` in the catalog and check the guide’s tagged
-links. The installer tracks the latest stable release.
+Each page links to `/llms.txt` and has a canonical URL in `public/sitemap.xml`.
+Keep the static summaries in `public/extensions/index.html` in sync with
+the catalog. They remain readable without JavaScript or if the fetch fails.
+
+For a new stable release, update `romacsVersion` in the catalog,
+`softwareVersion` in the homepage JSON-LD and the tagged links in the guide.
+Run `node --test` offline or `CHECK_RELEASE=1 node --test` with GitHub CLI
+to also check the latest release and documentation paths before deployment.
+The installer tracks the latest stable release.
 
 Each extension has its own `minimumRomacsVersion`. The optional `version`
 value comes from its Lisp package header. A null value means upstream

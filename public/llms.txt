@@ -1,13 +1,21 @@
 # Romacs
 
-> Romacs 0.2.0 is a Lisp machine written in Rust for Linux. People and agents can inspect and change the running environment through Emacs Lisp. The editor, browser, terminal and agent sessions are applications of the machine.
+> Romacs is an agent-native computing environment built on an Emacs Lisp machine written in Rust for Linux. People and agents work in the same applications. Choose Codex, Claude Code or agy as the harness. Romacs provides the tools through the Model Context Protocol (MCP).
+
+## What can agents do?
+
+- [Work alongside you](https://romacs.org/about/): inspect unsaved edits, run tests in a terminal, browse the web, read PDFs and draft email replies for review.
+- [Study with Gnosis](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/gnosis.org): quiz you on a figure in your notes and make spaced repetition cards for what you missed.
+- [Coordinate agents](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/agents.org): delegate work across harnesses and follow conversations on the agent board.
+- [Extend Romacs](https://romacs.org/extensions/): inspect the running system and redefine commands in Emacs Lisp. Some GNU Emacs packages and init files need changes.
+- [Benchmark plans](https://romacs.org/benchmarks/) describe proposed measurements for v0.3.1. No results are published there yet.
 
 ## Start here
 
-- [Install Romacs](https://github.com/romacs-org/romacs/tree/v0.2.0#install) lists supported systems and installer options. Check the host architecture, glibc, display session and Vulkan support first.
-- [Installer source](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/tools/install.sh) downloads the latest stable build. For an exact version, use the matching release assets.
-- [Release 0.2.0](https://github.com/romacs-org/romacs/releases/tag/v0.2.0) provides binaries and checksums.
-- [Agent sessions](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/doc/agents.org) covers harnesses and account selection.
+- [Install on Linux](https://github.com/romacs-org/romacs#install): x86_64 or aarch64, glibc 2.39 or newer, Vulkan and Wayland or X11. The built-in browser needs CEF.
+- [Current installer](https://raw.githubusercontent.com/romacs-org/romacs/master/tools/install.sh) downloads the [latest stable release](https://github.com/romacs-org/romacs/releases/latest). For a specific release use its binaries and checksums.
+- [First steps](https://github.com/romacs-org/romacs#first-steps): run `romacs`, press `C-x C-a a` to open the agent board, then `c` to start a session.
+- [Romacs 0.3.0](https://github.com/romacs-org/romacs/releases/tag/v0.3.0) is the reference release for the catalog and tagged documentation below. The repository README tracks development.
 
 ## Find extensions
 
@@ -27,9 +35,9 @@ For an approved installation, use `clone` in a fresh location or extract `archiv
 
 When connected to a running Romacs MCP server, start with `romacs_identity` and `romacs_help` to discover the instance and available tools. Use `romacs_observe` for current frame state. If available, `romacs_dev_guide` looks up functions in that running image.
 
-- [Architecture](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/ARCHITECTURE.md) maps the Rust host and Lisp runtime.
-- [Agent Lisp API](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/lisp/agents/romacs-agent-api.el) defines public functions for agent sessions.
-- [Live Lisp discovery](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/lisp/agents/romacs-dev-guide.el) explains how to query the machine for functions and documentation.
-- [MCP bridge](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/lisp/agents/romacs-mcp.el) defines tool registration and dispatch.
-- [Agent protocol](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/doc/agent-protocol.org) describes the interface used by agent clients.
-- [External surfaces](https://raw.githubusercontent.com/romacs-org/romacs/v0.2.0/doc/external-surfaces.org) describes how an external process can draw into a Romacs buffer.
+- [Architecture](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/ARCHITECTURE.md) maps the Rust host and Lisp runtime.
+- [Agent Lisp API](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/lisp/agents/romacs-agent-api.el) defines public functions for agent sessions.
+- [Live Lisp discovery](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/lisp/agents/romacs-dev-guide.el) explains how to query the machine for functions and documentation.
+- [MCP bridge](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/lisp/agents/romacs-mcp.el) defines tool registration and dispatch.
+- [Agent protocol](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/agent-protocol.org) describes the interface used by agent clients.
+- [External surfaces](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/external-surfaces.org) describes how an external process can draw into a Romacs buffer.
