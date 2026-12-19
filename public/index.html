@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Romacs — A Lisp machine in Rust</title>
-  <meta name="description" content="A Lisp machine you and your agents can reprogram while it runs. Built in Rust for Linux.">
+  <title>Romacs — An agent-native workspace</title>
+  <meta name="description" content="An agent-native computing environment built on an Emacs Lisp machine. Built in Rust for Linux.">
   <meta property="og:image" content="https://romacs.org/preview.png">
   <link rel="icon" href="romacs.svg">
   <link rel="alternate" type="application/json" title="Romacs extensions" href="/extensions/catalog.json">
@@ -17,6 +17,8 @@
 <body>
   <header>
     <nav aria-label="Main">
+      <a href="/about/">About</a>
+      <a href="/benchmarks/">Benchmarks</a>
       <a href="/extensions/">Extensions</a>
       <a href="https://github.com/romacs-org/romacs">GitHub ↗</a>
     </nav>
@@ -26,7 +28,7 @@
       <canvas aria-hidden="true"></canvas>
       <img src="wordmark.svg" alt="Romacs">
     </h1>
-    <p class="subtitle">Back to the Future</p>
+    <p class="subtitle">An agent-native workspace</p>
     <a class="install" aria-controls="install" href="https://github.com/romacs-org/romacs#install" aria-haspopup="dialog">Install</a>
   </main>
   <dialog closedby="any" id="install" aria-labelledby="title">
@@ -40,7 +42,7 @@
     <p class="links"><a href="https://github.com/romacs-org/romacs/blob/master/tools/install.sh">Read the script ↗</a> <a href="https://github.com/romacs-org/romacs#build-and-run">Build from source ↗</a></p>
     <details>
       <summary>Start an agent</summary>
-      <p>Sign in to <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a>. In Romacs, press Alt and X together, enter <code>romacs-agent-start</code> and choose a project folder. If asked, select your agent.</p>
+      <p>Sign in to <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a>. In Romacs, press <code>Ctrl+x</code>, <code>Ctrl+a</code>, then <code>a</code> to open the agent board. Press <code>c</code> to start a session.</p>
     </details>
   </dialog>
 </body>

@@ -34,6 +34,10 @@ nav a{padding:11px 0}
 nav .back{margin-right:auto}
 nav [aria-current]{color:white}
 nav a:focus-visible{color:var(--blue)}
+@media(max-width:540px){
+  nav{font-size:13px;gap:0 12px;flex-wrap:wrap}
+  nav .back{flex-basis:100%;padding-bottom:0}
+}
 
 .home{
   --mark:min(70vw,46svh,510px,max(80px,62svh - 130px));

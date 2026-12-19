@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Romacs</title>
+  <meta name="description" content="Romacs is an agent-native workspace. You and your agents use the same applications and can change how they work while they’re running.">
+  <link rel="icon" href="/romacs.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a class="back" href="/">← Romacs</a>
+      <span aria-current="page">About</span>
+      <a href="/benchmarks/">Benchmarks</a>
+      <a href="/extensions/">Extensions</a>
+      <a href="https://github.com/romacs-org/romacs">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <h1>About Romacs</h1>
+    <p class="lead">Romacs is an agent-native workspace. You and your agents use the same applications and can change how they work while they’re running.</p>
+    <p>When I’m studying ophthalmology and I ask my agent to “quiz me on this”, I want <em>this</em> to mean the photograph of the retina I’m looking at.</p>
+    <p>I’d like it to ask me where the optic disc is, let me point it out and, if I get it wrong, use that very same photograph to make a flashcard for me.</p>
+    <figure>
+      <a href="/screenshots/romacs-ophthalmology.webp"><img src="/screenshots/romacs-ophthalmology.webp" width="2520" height="1381" alt="A retinal photograph in Org beside an agent asking me to identify the optic disc and fovea."></a>
+      <figcaption>Studying ophthalmology in Romacs. I use <a href="https://github.com/romacs-org/romacs/blob/master/doc/gnosis.org">Gnosis</a> to review what I missed.</figcaption>
+    </figure>
+    <p>Now say I quite like studying this way. I’d like to be able to do the same thing with any figure in a PDF, a web page or my notes. I can ask the agent to write a command for it, bind it to a key and try it out on the next page.</p>
+    <p>That last bit is why I’m building Romacs.</p>
+
+    <h2>One workspace, many agents</h2>
+    <p>At the heart of Romacs is <code>romacs-agent</code>. You choose the agent harness, be it Codex, Claude Code or <code>agy</code>. Romacs provides the tools they use to work with your applications.</p>
+    <p>I use Romacs to develop Romacs. I can open a bug report in the browser, have one agent reproduce the issue and fix it, and ask another to review the patch. I can follow both conversations on the agent board and try the fix in the very session I started them in.</p>
+    <p>Even if the fix requires restarting Romacs, I get my buffers, unsaved edits and undo history back. The agents keep running through the restart.</p>
+    <p>With a few thousand emails coming in every day, I can ask an agent to go through a mailing list thread and find out what was decided. It can open the messages that led to that decision alongside a draft reply. I can read the originals, edit the draft and send it myself.</p>
+    <p>The question that interests me is how much more ambitious I can afford to be. What can I take on today that I’d have dismissed a year ago as far too much work for one person?</p>
+
+    <h2>The Everything Program</h2>
+    <p>I want one workspace where I can browse the web, chat with friends, play games and mod them. I want to be able to extend every part of it in any language.</p>
+    <p>Romacs is a Lisp machine written in Rust. Worker VMs can run Lisp on other CPU cores, so a search through a large buffer can run while I carry on typing. Applications can run in their own processes and draw directly into a buffer.</p>
+    <p>Elisp is the glue. In <a href="https://github.com/romacs-org/romacs-jabber">romacs-jabber</a>, Elixir handles my XMPP connections and message archive. The roster, chat buffers and commands are written in Elisp.</p>
+    <figure>
+      <a href="/screenshots/romacs-doom.png"><img src="/screenshots/romacs-doom.png" width="1680" height="880" loading="lazy" alt="Freedoom running beside the Elisp that configures its keybindings in Romacs."></a>
+      <figcaption><a href="https://github.com/romacs-org/romacs-doom">Freedoom</a> running in a Romacs buffer. The game runs in C. I can change the keybindings in Elisp while I play.</figcaption>
+    </figure>
+    <p>What I find particularly exciting about AI is how little Elisp you need to know to make use of all this. You can describe how you’d like an application to work, try it out and keep changing it as you go.</p>
+
+    <h2>Where do I start?</h2>
+    <p><a href="/#install">Install Romacs</a>, press <code>C-x C-a a</code> to open the agent board, then <code>c</code> to start a session. Tell your agent what you’d like to use Romacs for and have it show you around.</p>
+  </main>
+</body>
+</html>

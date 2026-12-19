@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarks — Romacs</title>
+  <meta name="description" content="Benchmarks under development for Romacs v0.3.1. Planned measurements cover agent tasks, concurrency, responsiveness and session recovery.">
+  <link rel="icon" href="/romacs.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="benchmarks.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a class="back" href="/">← Romacs</a>
+      <a href="/about/">About</a>
+      <span aria-current="page">Benchmarks</span>
+      <a href="/extensions/">Extensions</a>
+      <a href="https://github.com/romacs-org/romacs">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Benchmarks</h1>
+    <p class="status">Under development · v0.3.1</p>
+    <p class="lead">How many agents can work alongside you before you notice a slowdown?</p>
+    <p>For v0.3.1 we plan to benchmark Romacs as an agentic development environment (ADE).</p>
+    <dl>
+      <dt>Task efficiency</dt>
+      <dd>How often agents complete the same browsing and development tasks, how long they take and how many tool calls and tokens they use.</dd>
+      <dt>Concurrent agents</dt>
+      <dd>How CPU use, memory and task throughput change as more agents work in parallel.</dd>
+      <dt>Responsiveness</dt>
+      <dd>How quickly typing, scrolling and switching conversations appear on screen while agents stream replies and run tools.</dd>
+      <dt>Long conversations</dt>
+      <dd>How long it takes to open and resume a session as its history grows.</dd>
+      <dt>Session continuity</dt>
+      <dd>How quickly you can resume work after restarting Romacs and whether running agents, unsaved edits and undo history survive.</dd>
+    </dl>
+  </main>
+</body>
+</html>

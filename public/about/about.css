@@ -1,0 +1,11 @@
+main{width:min(68ch,88%);margin:clamp(32px,6vw,80px) auto 100px;font-size:clamp(17px,2vw,20px);line-height:1.6}
+h1{font:700 clamp(42px,8vw,88px)/1 Space,sans-serif;letter-spacing:-.07em}
+h2{margin-top:2em}
+p{margin-top:1em;color:#c7c9d1}
+.lead{font-size:1.25em;color:white;line-height:1.4}
+code{white-space:nowrap;font-size:.88em;color:white}
+main a,main a code{color:var(--blue)}
+main a:hover{text-decoration:underline}
+figure{width:min(88vw,1100px);margin:2em 0;position:relative;left:50%;transform:translateX(-50%)}
+img{display:block;width:100%;height:auto}
+figcaption{max-width:68ch;margin:1em auto 0;color:#aaaeb8;font-size:.85em}
