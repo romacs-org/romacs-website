@@ -9,7 +9,7 @@
   <link rel="icon" href="romacs.svg">
   <link rel="alternate" type="application/json" title="Romacs extensions" href="/extensions/catalog.json">
   <link rel="help" type="text/plain" title="Romacs agent guide" href="/llms.txt">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script type="module" src="landing.mjs"></script>
   <script type="module" src="extensions/catalog.mjs"></script>
   <script defer src="copy.js"></script>
@@ -30,8 +30,13 @@
     </h1>
     <p class="subtitle">An agent-native workspace built on an Emacs Lisp machine written in Rust.</p>
     <div class="actions">
-      <a class="button" href="/about/">Explore Romacs →</a>
-      <a class="button secondary" aria-controls="install" href="https://github.com/romacs-org/romacs#install" aria-haspopup="dialog">Install</a>
+      <a class="button" href="/about/">Explore Romacs
+        <svg width="32" height="16" viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a class="button secondary" aria-controls="install" href="https://github.com/romacs-org/romacs#install" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v11m-5-5 5 5 5-5M2 12v4h14v-4"/></svg>
+        Install
+      </a>
     </div>
   </main>
   <dialog closedby="any" id="install" aria-labelledby="title">

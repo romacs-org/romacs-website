@@ -8,7 +8,6 @@ body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:bl
 a,button,summary{color:inherit;text-decoration:none;cursor:pointer}
 a:hover,button:hover,summary:hover{color:var(--blue)}
 h1,h2,p{margin:0}
-.button:hover{background:#d6efff;color:#07080d}
 dialog{background:#101116;color:inherit;width:min(680px,92vw);border:1px solid #34363c;border-radius:20px;padding:clamp(20px,4vw,36px)}
 dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
 h2{font:700 34px Space,sans-serif;letter-spacing:-.06em}
@@ -66,13 +65,33 @@ nav a:focus-visible{color:var(--blue)}
 }
 @keyframes fade-in{from{opacity:0}}
 .actions{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
-  margin-top:clamp(22px,4.5svh,54px);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:14px;
+  margin-top:clamp(24px,4svh,44px);
 }
 .button{
-  display:inline-block;padding:11px clamp(18px,4vw,32px);
-  color:#090909;background:#f4f4f4;border-radius:32px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:20px;
+  padding:0 clamp(20px,3vw,32px);min-height:54px;border-radius:14px 4px;
+  font:700 16px Space,sans-serif;letter-spacing:.025em;
+  color:#251400;border:1px solid #ffe4a1;
+  background:linear-gradient(112deg,#ce8733,#ffe4a1 34%,#f2bd61 68%,#ffdd8e);
+  box-shadow:inset 0 1px #fff9, inset 0 -2px #9f571c,0 4px 26px #e1922426;
 }
-.button.secondary{color:inherit;background:transparent;border:1px solid #555860;padding-block:10px}
-.button.secondary:hover{color:var(--blue);border-color:currentColor}
+.button svg{fill:none;stroke:currentColor;stroke-width:1.8}
+.button.secondary{
+  gap:10px;color:#d3eaff;border-color:#345578;
+  background:linear-gradient(#102339,#060e19);box-shadow:inset 0 1px #ffffff12;
+}
+.secondary svg{color:var(--blue)}
+.button:hover{filter:brightness(1.15)}
+.secondary:hover{border-color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){
+  .button,.button svg{transition:transform .2s,filter .2s,border-color .2s}
+  .button:hover{transform:translateY(-2px)}
+  .button:first-child:hover svg{transform:translateX(5px)}
+}
+@media(max-width:420px){
+  .actions{gap:10px}
+  .button{padding:0 14px;min-height:48px;gap:10px;font-size:15px}
+  .button svg{max-width:22px}
+}
 @media(prefers-reduced-motion:reduce){.running img{animation:none}}
