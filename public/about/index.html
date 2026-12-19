@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Romacs works — Agents, applications and Emacs Lisp</title>
-  <meta name="description" content="Use Codex, Claude Code or agy in Romacs to study, read email, browse the web and develop software. Change the running system with Emacs Lisp.">
+  <meta name="description" content="Romacs gives Codex, Claude Code and agy the same tools to work in your buffers, browser, mail and terminal through the Model Context Protocol (MCP).">
   <link rel="canonical" href="https://romacs.org/about/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Romacs">
   <meta property="og:url" content="https://romacs.org/about/">
   <meta property="og:title" content="How Romacs works — Agents, applications and Emacs Lisp">
-  <meta property="og:description" content="Use Codex, Claude Code or agy in Romacs to study, read email, browse the web and develop software. Change the running system with Emacs Lisp.">
+  <meta property="og:description" content="Romacs gives Codex, Claude Code and agy the same tools to work in your buffers, browser, mail and terminal through the Model Context Protocol (MCP).">
   <meta property="og:image" content="https://romacs.org/preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="help" type="text/plain" title="Romacs agent guide" href="/llms.txt">
@@ -33,17 +33,15 @@
     <header class="intro">
       <div class="mark pending" aria-hidden="true"><canvas></canvas></div>
       <h1>About Romacs</h1>
-      <p>An agent-native computing environment built on an Emacs Lisp machine.</p>
-      <p>I use Romacs to develop Romacs, manage my email, browse the web and study medicine.</p>
+      <p>An agent-native computing environment built on an Emacs Lisp machine written in Rust.</p>
     </header>
 
     <section id="agents" class="agents">
       <div>
         <span class="label">01 / Orchestration</span>
-        <h2>How agents work together</h2>
-        <p>You choose the harness. Romacs gives Codex, Claude Code and <code>agy</code> access to the same tools through the Model Context Protocol (MCP).</p>
-        <p>Here Codex asks three Antigravity agents to investigate a slowdown. Romacs waits for all three reports, then wakes Codex once.</p>
-        <p>Claude Code reviews the patch and spots a bug with empty buffers. Codex fixes it and sends the patch back to the same reviewer.</p>
+        <h2>An abstraction over your agent harnesses</h2>
+        <p>Romacs provides the tools. Codex, Claude Code and <code>agy</code> use them over MCP to work in your buffers, browser, mail and terminal.</p>
+        <p>Agents can delegate work across harnesses and wake each other up instead of you.</p>
         <a class="guide" href="https://github.com/romacs-org/romacs/blob/master/doc/agents.org">Explore the agent board ↗</a>
       </div>
       <div class="workflow">
@@ -95,12 +93,12 @@
       <div>
         <span class="label">02 / Workspace</span>
         <h2>Work in the same buffer</h2>
-        <p>Which eye is this? How can you tell?</p>
-        <p>The agent can see the same retinal photograph I have open in my Org notes. I can ask it to quiz me on the anatomy and make flashcards in Gnosis for anything I miss.</p>
+        <p>The agent can read my Org notes, quiz me on the figures and turn my mistakes into Gnosis flashcards.</p>
+        <p>I still have to sit the exam.</p>
       </div>
       <figure>
         <a href="/screenshots/romacs-ophthalmology.webp"><img src="/screenshots/romacs-ophthalmology.webp" width="2520" height="1381" alt="A retinal photograph in Org beside an agent asking which eye it shows."></a>
-        <figcaption>Ophthalmology in Org, with an agent alongside.</figcaption>
+        <figcaption>Left or right eye?</figcaption>
       </figure>
     </section>
 
@@ -108,7 +106,7 @@
       <div>
         <span class="label">03 / Extensions</span>
         <h2>Change it while it runs</h2>
-        <p>Write extensions in any language. Elisp ties them together. Redefine a command and your agents can call it immediately. Even a supervised restart keeps your agents running and restores your buffers and undo history.</p>
+        <p>Write an extension in any language and control it from Emacs Lisp. Redefine a command and your agents can call it immediately.</p>
         <a class="guide" href="/extensions/">Browse extensions →</a>
       </div>
       <figure>
