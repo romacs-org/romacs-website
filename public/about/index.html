@@ -29,26 +29,28 @@
 
     <section id="agents" class="agents">
       <div>
-        <span class="label">01 / Agent board</span>
-        <h2>Run agents in parallel</h2>
-        <p>Give one agent a task and let it divide the work among Codex, Claude Code and Antigravity. Agents can share findings, request changes and review each other’s work. Follow every session on the agent board and step in at any point.</p>
+        <span class="label">01 / Orchestration</span>
+        <h2>An abstraction above agent harnesses</h2>
+        <p>Romacs lets agents delegate work, exchange messages and wake each other up across harnesses.</p>
+        <p>Codex asks three Antigravity agents to investigate a slowdown. Romacs collects their findings and wakes Codex once. When Claude Code spots a bug in the patch, Romacs routes the revision back to the same reviewer.</p>
         <a class="guide" href="https://github.com/romacs-org/romacs/blob/master/doc/agents.org">Explore the agent board ↗</a>
       </div>
       <div class="workflow">
-        <div class="diagram" role="img" aria-label="Example workflow. Three Antigravity agents report a slow scan, a missing test and a small benchmark. Codex asks them to skip folded sections, add a boundary test and benchmark a million lines. They return a patch, test and report. Codex checks the results, addresses Claude Code’s feedback and gets the revision approved.">
+        <div class="diagram" role="img" aria-label="Romacs delivers three Antigravity reports to Codex in one wake-up. Codex directs the next round, then sends a patch to Claude Code, fixes an empty buffer bug and gets the revision approved.">
+          <div class="runtime"><b>Romacs</b><span>3 reports · 1 wake-up</span></div>
           <div class="provider">Antigravity</div>
           <div class="workers">
             <div class="worker">
               <b>Profiling</b>
-              <small>Full scan</small><small>Skip folds</small><small>Patch ready</small>
+              <small>Patch ready</small>
             </div>
             <div class="worker">
               <b>Tests</b>
-              <small>No EOF test</small><small>Test EOF</small><small>Test passed</small>
+              <small>Test passed</small>
             </div>
             <div class="worker">
               <b>Benchmarks</b>
-              <small>1K lines</small><small>Try 1M lines</small><small>Report ready</small>
+              <small>Report ready</small>
             </div>
           </div>
           <svg viewBox="0 0 600 90" aria-hidden="true">
@@ -59,18 +61,10 @@
             </g>
             <use class="trail" href="#branches"/>
             <use class="spark" href="#branches"/>
-            <use class="feedback" href="#branches"/>
-            <use class="results" href="#branches"/>
             <circle cx="100" cy="3" r="3"/><circle cx="300" cy="3" r="3"/><circle cx="500" cy="3" r="3"/>
           </svg>
           <strong>Codex</strong>
-          <div class="role">
-            <span>Orchestrator</span>
-            <span>Comparing findings</span>
-            <span>Directing the next round</span>
-            <span>Checking patch and results</span>
-            <span>Addressing review feedback</span>
-          </div>
+          <div class="role">Orchestrator</div>
           <div class="review">
             <div class="claude">Claude Code</div>
             <div class="note">Handle empty buffers</div>
