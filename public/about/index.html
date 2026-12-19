@@ -33,15 +33,17 @@
     <header class="intro">
       <div class="mark pending" aria-hidden="true"><canvas></canvas></div>
       <h1>About Romacs</h1>
-      <p>Romacs is an agent-native computing environment built on an Emacs Lisp machine written in Rust for Linux.</p>
+      <p>An agent-native computing environment built on an Emacs Lisp machine.</p>
+      <p>I use Romacs to develop Romacs, manage my email, browse the web and study medicine.</p>
     </header>
 
     <section id="agents" class="agents">
       <div>
         <span class="label">01 / Orchestration</span>
-        <h2>Choose your agent harness</h2>
-        <p>Choose Codex, Claude Code or <code>agy</code>. Romacs provides the tools through the Model Context Protocol (MCP). Agents can delegate work across harnesses and follow up in the same conversation.</p>
-        <p>Codex asks three Antigravity agents to investigate a slowdown. Romacs collects their findings and wakes Codex once. When Claude Code spots a bug in the patch, Romacs routes the revision back to the same reviewer.</p>
+        <h2>How agents work together</h2>
+        <p>You choose the harness. Romacs gives Codex, Claude Code and <code>agy</code> access to the same tools through the Model Context Protocol (MCP).</p>
+        <p>Here Codex asks three Antigravity agents to investigate a slowdown. Romacs waits for all three reports, then wakes Codex once.</p>
+        <p>Claude Code reviews the patch and spots a bug with empty buffers. Codex fixes it and sends the patch back to the same reviewer.</p>
         <a class="guide" href="https://github.com/romacs-org/romacs/blob/master/doc/agents.org">Explore the agent board ↗</a>
       </div>
       <div class="workflow">
@@ -93,8 +95,8 @@
       <div>
         <span class="label">02 / Workspace</span>
         <h2>Work in the same buffer</h2>
-        <p>Open a retinal photograph in your notes. Ask an agent to quiz you on the anatomy and turn what you missed into flashcards for spaced repetition with Gnosis.</p>
-        <p>You can also ask an agent to read an email thread and draft a reply, inspect a figure in a PDF, browse the web or review unsaved code and run tests.</p>
+        <p>Which eye is this? How can you tell?</p>
+        <p>The agent can see the same retinal photograph I have open in my Org notes. I can ask it to quiz me on the anatomy and make flashcards in Gnosis for anything I miss.</p>
       </div>
       <figure>
         <a href="/screenshots/romacs-ophthalmology.webp"><img src="/screenshots/romacs-ophthalmology.webp" width="2520" height="1381" alt="A retinal photograph in Org beside an agent asking which eye it shows."></a>
