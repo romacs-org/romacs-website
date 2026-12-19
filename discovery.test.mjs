@@ -54,3 +54,25 @@ if (process.env.CHECK_RELEASE) {
     for (const [, , path] of docs) assert.ok(files.some(file => file.path === path), path)
   })
 }
+
+if (process.env.PAGES_ORIGIN) {
+  test('Pages serves discovery files directly and missing paths return 404', async () => {
+    const headers = {'User-Agent':'RomacsSiteCheck/1.0 (+https://github.com/romacs-org/romacs-website)'}
+    for (const [file, type] of [
+      ['robots.txt', 'text/plain'],
+      ['sitemap.xml', 'application/xml'],
+      ['llms.txt', 'text/plain'],
+      ['extensions/catalog.json', 'application/json'],
+      ['404.html', 'text/html']
+    ]) {
+      const missing = file === '404.html'
+      const path = missing ? '/missing/discovery-check' : '/' + file
+      const response = await fetch(new URL(path, process.env.PAGES_ORIGIN), {
+        headers, redirect:'manual', signal:AbortSignal.timeout(10000)
+      })
+      assert.equal(response.status, missing ? 404 : 200, path)
+      assert.equal(response.headers.get('content-type')?.split(';')[0], type, path)
+      assert.equal(await response.text(), read(file), path)
+    }
+  })
+}

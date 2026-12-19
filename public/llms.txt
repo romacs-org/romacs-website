@@ -2,20 +2,23 @@
 
 > Romacs is an agent-native computing environment built on an Emacs Lisp machine written in Rust for Linux. People and agents work in the same applications. Choose Codex, Claude Code or agy as the harness. Romacs provides the tools through the Model Context Protocol (MCP).
 
-## What can agents do?
+For HTTP requests, identify your client with a descriptive `User-Agent`. Cloudflare Pages can reject a library default with HTTP 403 (error 1010).
 
-- [Work alongside you](https://romacs.org/about/): inspect unsaved edits, run tests in a terminal, browse the web, read PDFs and draft email replies for review.
-- [Study with Gnosis](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/gnosis.org): quiz you on a figure in your notes and make spaced repetition cards for what you missed.
-- [Coordinate agents](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/agents.org): delegate work across harnesses and follow conversations on the agent board.
-- [Extend Romacs](https://romacs.org/extensions/): inspect the running system and redefine commands in Emacs Lisp. Some GNU Emacs packages and init files need changes.
-- [Benchmark plans](https://romacs.org/benchmarks/) describe proposed measurements for v0.3.1. No results are published there yet.
+## Common questions
+
+- [How does Romacs differ from GNU Emacs?](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/NOTICE) Romacs is a modified version of GNU Emacs. It runs Emacs Lisp on a [machine written in Rust](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/ARCHITECTURE.md). You and your agents can inspect and change the same running system.
+- [Can I use different harnesses together?](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/agents.org) Yes. Claude Code can delegate a review to Codex and send the revision back to the same reviewer. Follow both sessions on the agent board. See [how Romacs routes the work](https://romacs.org/about/#agents).
+- [Can agents extend a running session?](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/lisp/agents/romacs-dev-guide.el) Yes. An agent can look up a command, redefine it in Emacs Lisp and try it immediately. Save the definition in your configuration to load it at startup.
+- [What can I do besides write code?](https://github.com/romacs-org/romacs#what-can-your-agents-do) Browse the web, annotate a PDF or have an agent draft a reply to an email thread. Ask it to quiz you on a figure in your notes and make [Gnosis](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/gnosis.org) flashcards for what you missed.
+- [How do I bring over my Emacs configuration?](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/crates/romacs-vm-gui/src/user_init.rs) Keep your GNU Emacs init file. Copy settings a few at a time into `~/.config/romacs/init.el` or `$XDG_CONFIG_HOME/romacs/init.el` if XDG_CONFIG_HOME is an absolute path. Some packages and init forms need changes.
 
 ## Start here
 
 - [Install on Linux](https://github.com/romacs-org/romacs#install): x86_64 or aarch64, glibc 2.39 or newer, Vulkan and Wayland or X11. The built-in browser needs CEF.
 - [Current installer](https://raw.githubusercontent.com/romacs-org/romacs/master/tools/install.sh) downloads the [latest stable release](https://github.com/romacs-org/romacs/releases/latest). For a specific release use its binaries and checksums.
 - [First steps](https://github.com/romacs-org/romacs#first-steps): run `romacs`, press `C-x C-a a` to open the agent board, then `c` to start a session.
-- [Romacs 0.3.0](https://github.com/romacs-org/romacs/releases/tag/v0.3.0) is the reference release for the catalog and tagged documentation below. The repository README tracks development.
+- [Romacs 0.3.0](https://github.com/romacs-org/romacs/releases/tag/v0.3.0) is the reference release for the catalog and tagged documentation. The repository README tracks development.
+- [Benchmark plans](https://romacs.org/benchmarks/) cover proposed measurements for v0.3.1. No results are published there yet.
 
 ## Find extensions
 
@@ -35,9 +38,7 @@ For an approved installation, use `clone` in a fresh location or extract `archiv
 
 When connected to a running Romacs MCP server, start with `romacs_identity` and `romacs_help` to discover the instance and available tools. Use `romacs_observe` for current frame state. If available, `romacs_dev_guide` looks up functions in that running image.
 
-- [Architecture](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/ARCHITECTURE.md) maps the Rust host and Lisp runtime.
 - [Agent Lisp API](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/lisp/agents/romacs-agent-api.el) defines public functions for agent sessions.
-- [Live Lisp discovery](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/lisp/agents/romacs-dev-guide.el) explains how to query the machine for functions and documentation.
 - [MCP bridge](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/lisp/agents/romacs-mcp.el) defines tool registration and dispatch.
 - [Agent protocol](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/agent-protocol.org) describes the interface used by agent clients.
 - [External surfaces](https://raw.githubusercontent.com/romacs-org/romacs/v0.3.0/doc/external-surfaces.org) describes how an external process can draw into a Romacs buffer.

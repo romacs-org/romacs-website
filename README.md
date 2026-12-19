@@ -19,6 +19,19 @@ The `production` environment allows only the `main` branch. It holds the
 `CLOUDFLARE_ACCOUNT_ID` variable and the `CLOUDFLARE_API_TOKEN` secret.
 The token needs Pages Write on the Cloudflare account.
 
+## Checking discovery endpoints
+
+Run `npx --yes wrangler@4.173.1 pages dev public --port 8788`, then
+`PAGES_ORIGIN=http://127.0.0.1:8788 node --test discovery.test.mjs`.
+After deployment, repeat with `PAGES_ORIGIN=https://romacs.org`.
+The top-level `public/404.html` prevents Pages from returning the homepage
+for missing files.
+
+The HTTP check identifies itself as RomacsSiteCheck. Cloudflare Pages can
+[reject default library user agents](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/)
+before the request reaches the site. Check real crawler access separately
+in the relevant search console.
+
 ## Extensions
 
 Edit `public/extensions/catalog.json` to add a first-party or community project.
